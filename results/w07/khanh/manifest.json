@@ -1,0 +1,196 @@
+{
+  "generated_at": "2026-12-02T18:31:40.075792",
+  "git_sha": "60e168d",
+  "git_dirty": false,
+  "gcc_version": "riscv64-unknown-elf-gcc () 10.2.0",
+  "qemu_version": "QEMU emulator version 8.2.0",
+  "config": {
+    "ram_mb": 128,
+    "qemu_timeout_sec": 90,
+    "time_unit": "riscv time CSR ticks (10 MHz on QEMU virt)",
+    "throughput_formula": "ops / (time_ticks / 10_000_000.0), 1 op = 1 kalloc()+kfree() pair",
+    "page_warmup_runs": 1,
+    "page_measured_runs": 3,
+    "obj_warmup_rounds": 1,
+    "obj_measured_rounds": 5,
+    "baseline_method": "Same commit/source/slab/client/toolchain, switched via KALLOC_BASELINE=1",
+    "counter_units": {
+      "alloc_ok/alloc_fail/local_hit/local_miss": "kalloc() calls",
+      "steal_attempts": "donor pool lock+try attempts",
+      "steal_success": "successful 1-page steals (pages == successes)",
+      "baseline_note": "single global lock has no local freelist -> local_hit/miss/steal = 0"
+    }
+  },
+  "cases": [
+    {
+      "backend": "baseline",
+      "cpus": 2,
+      "kalloc_baseline_flag": 1,
+      "command": "make qemu CPUS=2 KALLOC_BASELINE=1 ALLOC_BENCH=1",
+      "raw_log": "results/w07/khanh/raw_baseline_cpus2.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "baseline",
+        "cpus": "2",
+        "workers_cfg": "2",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    },
+    {
+      "backend": "percpu",
+      "cpus": 2,
+      "kalloc_baseline_flag": 0,
+      "command": "make qemu CPUS=2 KALLOC_BASELINE=0 ALLOC_BENCH=1",
+      "raw_log": "results/w07/khanh/raw_percpu_cpus2.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "percpu",
+        "cpus": "2",
+        "workers_cfg": "2",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    },
+    {
+      "backend": "baseline",
+      "cpus": 4,
+      "kalloc_baseline_flag": 1,
+      "command": "make qemu CPUS=4 KALLOC_BASELINE=1 ALLOC_BENCH=1",
+      "raw_log": "results/w07/khanh/raw_baseline_cpus4.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "baseline",
+        "cpus": "4",
+        "workers_cfg": "4",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    },
+    {
+      "backend": "percpu",
+      "cpus": 4,
+      "kalloc_baseline_flag": 0,
+      "command": "make qemu CPUS=4 KALLOC_BASELINE=0 ALLOC_BENCH=1",
+      "raw_log": "results/w07/khanh/raw_percpu_cpus4.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "percpu",
+        "cpus": "4",
+        "workers_cfg": "4",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    },
+    {
+      "backend": "baseline",
+      "cpus": 8,
+      "kalloc_baseline_flag": 1,
+      "command": "make qemu CPUS=8 KALLOC_BASELINE=1 ALLOC_BENCH=1",
+      "raw_log": "results/w07/khanh/raw_baseline_cpus8.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "baseline",
+        "cpus": "8",
+        "workers_cfg": "8",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    },
+    {
+      "backend": "percpu",
+      "cpus": 8,
+      "kalloc_baseline_flag": 0,
+      "command": "make qemu CPUS=8 KALLOC_BASELINE=0 ALLOC_BENCH=1",
+      "raw_log": "results/w07/khanh/raw_percpu_cpus8.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "percpu",
+        "cpus": "8",
+        "workers_cfg": "8",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    }
+  ],
+  "pass_summary": {
+    "baseline_cpus2": {
+      "valid_runs": 3,
+      "mean_ops_s": 106433.6,
+      "median_ops_s": 106387.72
+    },
+    "percpu_cpus2": {
+      "valid_runs": 3,
+      "mean_ops_s": 103721.44,
+      "median_ops_s": 103938.02
+    },
+    "baseline_cpus4": {
+      "valid_runs": 3,
+      "mean_ops_s": 195307.15,
+      "median_ops_s": 194984.04
+    },
+    "percpu_cpus4": {
+      "valid_runs": 3,
+      "mean_ops_s": 190606.53,
+      "median_ops_s": 190561.94
+    },
+    "baseline_cpus8": {
+      "valid_runs": 3,
+      "mean_ops_s": 324761.19,
+      "median_ops_s": 325857.95
+    },
+    "percpu_cpus8": {
+      "valid_runs": 3,
+      "mean_ops_s": 323650.5,
+      "median_ops_s": 323546.06
+    }
+  }
+}
