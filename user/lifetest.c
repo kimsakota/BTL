@@ -83,7 +83,7 @@ workload(int round)
     int fd = open(name, O_RDONLY);
     if (fd < 0 || read(fd, buf, FSZ) != FSZ)
       bad++;
-for (j = 0; j < FSZ; j++)
+    for (j = 0; j < FSZ; j++)
       if (buf[j] != 'a' + (round + i) % 26) {
         bad++;
         break;
