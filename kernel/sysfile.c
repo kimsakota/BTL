@@ -597,3 +597,36 @@ sys_inodestat(void)
   return 0;
 }
 #endif
+
+#ifdef LIFETEST
+// Test-only: lifestat(out) copies 17 uint64.
+// out[0] files, out[1] inodes, out[2] buffers cached, out[3] buffers held,
+// out[4 + 3*c] live, out[5 + 3*c] slab pages, out[6 + 3*c] empty slabs for
+// slab class c (64, 128, 256, 1280), out[16] free pages.
+uint64
+sys_lifestat(void)
+{
+  uint64 addr, out[17];
+  struct slab_class_stats st;
+  int cached, held;
+
+  argaddr(0, &addr);
+  out[0] = file_live();
+  out[1] = inode_live();
+  buf_stat(&cached, &held);
+  out[2] = cached;
+  out[3] = held;
+  for (int c = 0; c < 4; c++) {
+    if (slab_get_class_stats(c, &st) != 0)
+      return -1;
+    out[4 + 3 * c] = st.live;
+    out[5 + 3 * c] = st.slab_pages;
+    out[6 + 3 * c] = st.empty_slabs;
+  }
+  out[16] = kfreepage_count();
+  struct proc *p = myproc();
+  if (copyout(p->pagetable, p->sz, addr, (char *)out, sizeof(out)) < 0)
+    return -1;
+  return 0;
+}
+#endif

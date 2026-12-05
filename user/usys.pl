@@ -45,3 +45,4 @@ entry("uptime");
 entry("sync");
 entry("buftest");
 entry("inodestat");
+entry("lifestat");

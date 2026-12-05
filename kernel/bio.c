@@ -519,3 +519,21 @@ buftest_run(int mode, uint dev, uint *blocks, int slot)
   return -1;
 }
 #endif
+
+#ifdef LIFETEST
+// W07 lifecycle test: buffers kept in the cache, and how many are held
+// (refcnt > 0: in use by bread/brelse or pinned by the log).
+void
+buf_stat(int *cached, int *held)
+{
+  int n = 0;
+
+  acquire(&bcache.lock);
+  for (struct buf *b = bcache.head.next; b != &bcache.head; b = b->next)
+    if (b->refcnt > 0)
+      n++;
+  *cached = bcache.nbuf;
+  *held = n;
+  release(&bcache.lock);
+}
+#endif

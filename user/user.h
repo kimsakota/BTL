@@ -27,6 +27,7 @@ int pause(int);
 int uptime(void);
 int sync(void);
 int inodestat(int fd, int inum, uint64 *out); // INODETEST only
+int lifestat(uint64 *out);                    // LIFETEST only
 
 // ulib.c
 int stat(const char *, struct stat *);
