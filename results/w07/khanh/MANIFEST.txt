@@ -43,3 +43,11 @@ R4-inode-normal-cpus2.log:KT|end|harness=inode-user|pass=17|fail=0|live_after=2|
 R5-inode-panic-cpus2.log:KT|end|harness=inode|pass=10|fail=0|live_after=1|free_after=32554|summary=ALL_PASS
 R5-inode-panic-cpus2.log:panic: iget: out of memory
 R6-usertests-cpus2.log:ALL TESTS PASSED
+]633;E;echo "rerun_after_review: $(date '+%F %T %z'), sha=$(git rev-parse --short HEAD), host=GitHub Codespaces + docker ubuntu:26.04";55fdd4ce-7ace-4301-a85a-ee96dc9c1d3e]633;Crerun_after_review: 2026-12-06 13:38:21 +0000, sha=583e5dc, host=GitHub Codespaces + docker ubuntu:26.04
+tools: QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+tools: riscv64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+L4: make qemu CPUS=2 LIFETEST=1; lifetest x2
+L5: make qemu CPUS=1 LIFETEST=1; lifetest
+L4-lifetest-fix-cpus2.log:KT|end|harness=lifecycle|pass=8|fail=0|summary=ALL_PASS
+L4-lifetest-fix-cpus2.log:KT|end|harness=lifecycle|pass=8|fail=0|summary=ALL_PASS
+L5-lifetest-fix-cpus1.log:KT|end|harness=lifecycle|pass=8|fail=0|summary=ALL_PASS
