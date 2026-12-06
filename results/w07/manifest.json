@@ -1,0 +1,570 @@
+{
+  "issue": "#65 (W07 B03/B04)",
+  "generated_at": "2026-12-06T10:56:27.950253+07:00",
+  "git_sha": "60e168d860209ec6b4555f48c529b89c85bcb996",
+  "git_short_sha": "60e168d",
+  "git_dirty": true,
+  "dirty_files": [
+    "M scripts/run_alloc_bench.py"
+  ],
+  "measured_source_sha": "60e168d860209ec6b4555f48c529b89c85bcb996",
+  "measured_source_clean": true,
+  "measured_source_dirty_files": [],
+  "host_env": {
+    "os": "Linux minhlth 7.2.7 #3 SMP PREEMPT_DYNAMIC Tue Sep 22 20:19:06 +07 2026 x86_64 GNU/Linux",
+    "platform": "Linux-7.2.7-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) i7-9850H CPU @ 2.60GHz",
+    "physical_cores": 6,
+    "logical_cpus": 12,
+    "mem_total_kb": 15473148,
+    "mem_total_gib": 14.76,
+    "python_version": "3.14.4"
+  },
+  "gcc_version": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+  "qemu_version": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.3)",
+  "config": {
+    "out_dir": "results/w07",
+    "backends": [
+      "baseline",
+      "percpu"
+    ],
+    "cpus_matrix": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "ram_mb": 128,
+    "qemu_timeout_sec": 120.0,
+    "time_unit": "riscv time CSR ticks (10 MHz on QEMU virt)",
+    "clock_hz": 10000000,
+    "op_definition": "1 page op = 1 kalloc() + kfree() pair",
+    "throughput_formula": "ops / (time_ticks / 10_000_000.0)",
+    "workloads": {
+      "page_batch_af": {
+        "batch_pages": 32,
+        "iters_per_run": 250,
+        "ops_per_worker_per_run": 8000,
+        "warmup_runs": 1,
+        "measured_runs": 3
+      },
+      "obj_4class_5r": {
+        "classes_B": [
+          64,
+          128,
+          256,
+          1280
+        ],
+        "req_sizes_B": [
+          40,
+          100,
+          136,
+          1112
+        ],
+        "test_objs_per_class": [
+          70,
+          35,
+          18,
+          5
+        ],
+        "warmup_rounds": 1,
+        "measured_rounds": 5
+      }
+    },
+    "baseline_method": "Same commit/source/slab/client/toolchain, switched via KALLOC_BASELINE=1 with make clean between cells",
+    "counter_units": {
+      "alloc_ok/alloc_fail/local_hit/local_miss": "kalloc() calls",
+      "steal_attempts": "donor pool lock+try attempts",
+      "steal_success": "successful 1-page steals (pages == successes)",
+      "baseline_note": "single global lock has no local freelist -> local_hit/miss/steal = 0"
+    }
+  },
+  "cases": [
+    {
+      "backend": "baseline",
+      "cpus": 1,
+      "kalloc_baseline_flag": 1,
+      "build_command": "make kernel/kernel fs.img CPUS=1 KALLOC_BASELINE=1 ALLOC_BENCH=1",
+      "command": "make qemu CPUS=1 KALLOC_BASELINE=1 ALLOC_BENCH=1",
+      "workers_cfg": 1,
+      "workers_obs": 1,
+      "obs_mask": "0x1",
+      "expected_ops_per_run": 8000,
+      "valid_page_runs": 3,
+      "valid_obj_rows": 20,
+      "raw_log": "results/w07/raw_baseline_cpus1.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "baseline",
+        "cpus": "1",
+        "workers_cfg": "1",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    },
+    {
+      "backend": "baseline",
+      "cpus": 2,
+      "kalloc_baseline_flag": 1,
+      "build_command": "make kernel/kernel fs.img CPUS=2 KALLOC_BASELINE=1 ALLOC_BENCH=1",
+      "command": "make qemu CPUS=2 KALLOC_BASELINE=1 ALLOC_BENCH=1",
+      "workers_cfg": 2,
+      "workers_obs": 2,
+      "obs_mask": "0x3",
+      "expected_ops_per_run": 16000,
+      "valid_page_runs": 3,
+      "valid_obj_rows": 20,
+      "raw_log": "results/w07/raw_baseline_cpus2.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "baseline",
+        "cpus": "2",
+        "workers_cfg": "2",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    },
+    {
+      "backend": "baseline",
+      "cpus": 4,
+      "kalloc_baseline_flag": 1,
+      "build_command": "make kernel/kernel fs.img CPUS=4 KALLOC_BASELINE=1 ALLOC_BENCH=1",
+      "command": "make qemu CPUS=4 KALLOC_BASELINE=1 ALLOC_BENCH=1",
+      "workers_cfg": 4,
+      "workers_obs": 4,
+      "obs_mask": "0xf",
+      "expected_ops_per_run": 32000,
+      "valid_page_runs": 3,
+      "valid_obj_rows": 20,
+      "raw_log": "results/w07/raw_baseline_cpus4.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "baseline",
+        "cpus": "4",
+        "workers_cfg": "4",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    },
+    {
+      "backend": "baseline",
+      "cpus": 8,
+      "kalloc_baseline_flag": 1,
+      "build_command": "make kernel/kernel fs.img CPUS=8 KALLOC_BASELINE=1 ALLOC_BENCH=1",
+      "command": "make qemu CPUS=8 KALLOC_BASELINE=1 ALLOC_BENCH=1",
+      "workers_cfg": 8,
+      "workers_obs": 8,
+      "obs_mask": "0xff",
+      "expected_ops_per_run": 64000,
+      "valid_page_runs": 3,
+      "valid_obj_rows": 20,
+      "raw_log": "results/w07/raw_baseline_cpus8.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "baseline",
+        "cpus": "8",
+        "workers_cfg": "8",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    },
+    {
+      "backend": "percpu",
+      "cpus": 1,
+      "kalloc_baseline_flag": 0,
+      "build_command": "make kernel/kernel fs.img CPUS=1 KALLOC_BASELINE=0 ALLOC_BENCH=1",
+      "command": "make qemu CPUS=1 KALLOC_BASELINE=0 ALLOC_BENCH=1",
+      "workers_cfg": 1,
+      "workers_obs": 1,
+      "obs_mask": "0x1",
+      "expected_ops_per_run": 8000,
+      "valid_page_runs": 3,
+      "valid_obj_rows": 20,
+      "raw_log": "results/w07/raw_percpu_cpus1.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "percpu",
+        "cpus": "1",
+        "workers_cfg": "1",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    },
+    {
+      "backend": "percpu",
+      "cpus": 2,
+      "kalloc_baseline_flag": 0,
+      "build_command": "make kernel/kernel fs.img CPUS=2 KALLOC_BASELINE=0 ALLOC_BENCH=1",
+      "command": "make qemu CPUS=2 KALLOC_BASELINE=0 ALLOC_BENCH=1",
+      "workers_cfg": 2,
+      "workers_obs": 2,
+      "obs_mask": "0x3",
+      "expected_ops_per_run": 16000,
+      "valid_page_runs": 3,
+      "valid_obj_rows": 20,
+      "raw_log": "results/w07/raw_percpu_cpus2.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "percpu",
+        "cpus": "2",
+        "workers_cfg": "2",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    },
+    {
+      "backend": "percpu",
+      "cpus": 4,
+      "kalloc_baseline_flag": 0,
+      "build_command": "make kernel/kernel fs.img CPUS=4 KALLOC_BASELINE=0 ALLOC_BENCH=1",
+      "command": "make qemu CPUS=4 KALLOC_BASELINE=0 ALLOC_BENCH=1",
+      "workers_cfg": 4,
+      "workers_obs": 4,
+      "obs_mask": "0xf",
+      "expected_ops_per_run": 32000,
+      "valid_page_runs": 3,
+      "valid_obj_rows": 20,
+      "raw_log": "results/w07/raw_percpu_cpus4.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "percpu",
+        "cpus": "4",
+        "workers_cfg": "4",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    },
+    {
+      "backend": "percpu",
+      "cpus": 8,
+      "kalloc_baseline_flag": 0,
+      "build_command": "make kernel/kernel fs.img CPUS=8 KALLOC_BASELINE=0 ALLOC_BENCH=1",
+      "command": "make qemu CPUS=8 KALLOC_BASELINE=0 ALLOC_BENCH=1",
+      "workers_cfg": 8,
+      "workers_obs": 8,
+      "obs_mask": "0xff",
+      "expected_ops_per_run": 64000,
+      "valid_page_runs": 3,
+      "valid_obj_rows": 20,
+      "raw_log": "results/w07/raw_percpu_cpus8.log",
+      "status": "PASS",
+      "reason": "OK",
+      "meta": {
+        "_tag": "AB",
+        "backend": "percpu",
+        "cpus": "8",
+        "workers_cfg": "8",
+        "time_unit": "riscv_time_ticks",
+        "clock_hz": "10000000",
+        "op_def": "1_alloc_free_pair",
+        "batch": "32",
+        "iters": "250",
+        "warmup": "1",
+        "runs": "3",
+        "ram_mb": "128"
+      }
+    }
+  ],
+  "missing_or_failed_cells": [],
+  "pass_summary": {
+    "baseline_cpus1": {
+      "valid_runs": 3,
+      "expected_runs": 3,
+      "mean_ops_s": 65967.89,
+      "median_ops_s": 66510.75,
+      "min_ops_s": 64179.86,
+      "max_ops_s": 67213.05,
+      "range_ops_s": 3033.19,
+      "spread_pct": 4.56,
+      "measured_ops_per_run": 8000,
+      "measured_counters_sum": {
+        "alloc_ok": 24000,
+        "alloc_fail": 0,
+        "local_hit": 0,
+        "local_miss": 0,
+        "steal_attempts": 0,
+        "steal_success": 0
+      },
+      "warmup_counters": {
+        "ops": 8000,
+        "local_hit": 0,
+        "local_miss": 0,
+        "steal_attempts": 0,
+        "steal_success": 0
+      }
+    },
+    "baseline_cpus2": {
+      "valid_runs": 3,
+      "expected_runs": 3,
+      "mean_ops_s": 126024.44,
+      "median_ops_s": 127730.13,
+      "min_ops_s": 121208.45,
+      "max_ops_s": 129134.73,
+      "range_ops_s": 7926.28,
+      "spread_pct": 6.21,
+      "measured_ops_per_run": 16000,
+      "measured_counters_sum": {
+        "alloc_ok": 48000,
+        "alloc_fail": 0,
+        "local_hit": 0,
+        "local_miss": 0,
+        "steal_attempts": 0,
+        "steal_success": 0
+      },
+      "warmup_counters": {
+        "ops": 16000,
+        "local_hit": 0,
+        "local_miss": 0,
+        "steal_attempts": 0,
+        "steal_success": 0
+      }
+    },
+    "baseline_cpus4": {
+      "valid_runs": 3,
+      "expected_runs": 3,
+      "mean_ops_s": 231204.45,
+      "median_ops_s": 233186.69,
+      "min_ops_s": 226613.81,
+      "max_ops_s": 233812.84,
+      "range_ops_s": 7199.03,
+      "spread_pct": 3.09,
+      "measured_ops_per_run": 32000,
+      "measured_counters_sum": {
+        "alloc_ok": 96000,
+        "alloc_fail": 0,
+        "local_hit": 0,
+        "local_miss": 0,
+        "steal_attempts": 0,
+        "steal_success": 0
+      },
+      "warmup_counters": {
+        "ops": 32000,
+        "local_hit": 0,
+        "local_miss": 0,
+        "steal_attempts": 0,
+        "steal_success": 0
+      }
+    },
+    "baseline_cpus8": {
+      "valid_runs": 3,
+      "expected_runs": 3,
+      "mean_ops_s": 254157.26,
+      "median_ops_s": 254658.56,
+      "min_ops_s": 252624.93,
+      "max_ops_s": 255188.3,
+      "range_ops_s": 2563.37,
+      "spread_pct": 1.01,
+      "measured_ops_per_run": 64000,
+      "measured_counters_sum": {
+        "alloc_ok": 192000,
+        "alloc_fail": 0,
+        "local_hit": 0,
+        "local_miss": 0,
+        "steal_attempts": 0,
+        "steal_success": 0
+      },
+      "warmup_counters": {
+        "ops": 64000,
+        "local_hit": 0,
+        "local_miss": 0,
+        "steal_attempts": 0,
+        "steal_success": 0
+      }
+    },
+    "percpu_cpus1": {
+      "valid_runs": 3,
+      "expected_runs": 3,
+      "mean_ops_s": 64390.18,
+      "median_ops_s": 64220.4,
+      "min_ops_s": 63854.72,
+      "max_ops_s": 65095.43,
+      "range_ops_s": 1240.71,
+      "spread_pct": 1.93,
+      "measured_ops_per_run": 8000,
+      "measured_counters_sum": {
+        "alloc_ok": 24000,
+        "alloc_fail": 0,
+        "local_hit": 24000,
+        "local_miss": 0,
+        "steal_attempts": 0,
+        "steal_success": 0
+      },
+      "warmup_counters": {
+        "ops": 8000,
+        "local_hit": 8000,
+        "local_miss": 0,
+        "steal_attempts": 0,
+        "steal_success": 0
+      }
+    },
+    "percpu_cpus2": {
+      "valid_runs": 3,
+      "expected_runs": 3,
+      "mean_ops_s": 121946.4,
+      "median_ops_s": 122014.46,
+      "min_ops_s": 121431.25,
+      "max_ops_s": 122393.5,
+      "range_ops_s": 962.25,
+      "spread_pct": 0.79,
+      "measured_ops_per_run": 16000,
+      "measured_counters_sum": {
+        "alloc_ok": 48000,
+        "alloc_fail": 0,
+        "local_hit": 48000,
+        "local_miss": 0,
+        "steal_attempts": 0,
+        "steal_success": 0
+      },
+      "warmup_counters": {
+        "ops": 16000,
+        "local_hit": 15968,
+        "local_miss": 32,
+        "steal_attempts": 32,
+        "steal_success": 32
+      }
+    },
+    "percpu_cpus4": {
+      "valid_runs": 3,
+      "expected_runs": 3,
+      "mean_ops_s": 220283.39,
+      "median_ops_s": 223054.96,
+      "min_ops_s": 210134.11,
+      "max_ops_s": 227661.11,
+      "range_ops_s": 17527.0,
+      "spread_pct": 7.86,
+      "measured_ops_per_run": 32000,
+      "measured_counters_sum": {
+        "alloc_ok": 96000,
+        "alloc_fail": 0,
+        "local_hit": 96000,
+        "local_miss": 0,
+        "steal_attempts": 0,
+        "steal_success": 0
+      },
+      "warmup_counters": {
+        "ops": 32000,
+        "local_hit": 31904,
+        "local_miss": 96,
+        "steal_attempts": 96,
+        "steal_success": 96
+      }
+    },
+    "percpu_cpus8": {
+      "valid_runs": 3,
+      "expected_runs": 3,
+      "mean_ops_s": 247555.8,
+      "median_ops_s": 247621.29,
+      "min_ops_s": 246028.56,
+      "max_ops_s": 249017.55,
+      "range_ops_s": 2988.99,
+      "spread_pct": 1.21,
+      "measured_ops_per_run": 64000,
+      "measured_counters_sum": {
+        "alloc_ok": 192000,
+        "alloc_fail": 0,
+        "local_hit": 192000,
+        "local_miss": 0,
+        "steal_attempts": 0,
+        "steal_success": 0
+      },
+      "warmup_counters": {
+        "ops": 64000,
+        "local_hit": 63776,
+        "local_miss": 224,
+        "steal_attempts": 224,
+        "steal_success": 224
+      }
+    }
+  },
+  "speedup_summary": {
+    "cpus1": {
+      "cpus": 1,
+      "baseline_median_ops_s": 66510.75,
+      "percpu_median_ops_s": 64220.4,
+      "speedup_percpu_vs_baseline": 0.9656,
+      "delta_pct": -3.44,
+      "status": "COMPLETE"
+    },
+    "cpus2": {
+      "cpus": 2,
+      "baseline_median_ops_s": 127730.13,
+      "percpu_median_ops_s": 122014.46,
+      "speedup_percpu_vs_baseline": 0.9553,
+      "delta_pct": -4.47,
+      "status": "COMPLETE"
+    },
+    "cpus4": {
+      "cpus": 4,
+      "baseline_median_ops_s": 233186.69,
+      "percpu_median_ops_s": 223054.96,
+      "speedup_percpu_vs_baseline": 0.9566,
+      "delta_pct": -4.34,
+      "status": "COMPLETE"
+    },
+    "cpus8": {
+      "cpus": 8,
+      "baseline_median_ops_s": 254658.56,
+      "percpu_median_ops_s": 247621.29,
+      "speedup_percpu_vs_baseline": 0.9724,
+      "delta_pct": -2.76,
+      "status": "COMPLETE"
+    }
+  }
+}
