@@ -308,3 +308,17 @@ file_test(void)
   printk("file_test: ALL PASSED\n");
 }
 #endif
+
+#ifdef LIFETEST
+// W07 lifecycle test: number of struct file objects alive.
+int
+file_live(void)
+{
+  int n;
+
+  acquire(&ftable.lock);
+  n = ftable.open_count;
+  release(&ftable.lock);
+  return n;
+}
+#endif

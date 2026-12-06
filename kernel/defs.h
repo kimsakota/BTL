@@ -246,6 +246,11 @@ struct slab_class_stats {
 
 int             slab_get_class_stats(int idx, struct slab_class_stats *out);
 void            slab_dump_stats(const char *tag);
+#ifdef LIFETEST
+int             file_live(void);
+int             inode_live(void);
+void            buf_stat(int*, int*);
+#endif
 
 // slabtest.c
 void            slabtest(int);

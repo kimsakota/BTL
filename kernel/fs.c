@@ -960,3 +960,17 @@ inodetest(int dev)
   }
 }
 #endif
+
+#ifdef LIFETEST
+// W07 lifecycle test: number of in-memory inodes alive.
+int
+inode_live(void)
+{
+  int n;
+
+  acquire(&itable.lock);
+  n = itable.live;
+  release(&itable.lock);
+  return n;
+}
+#endif

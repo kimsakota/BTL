@@ -1,0 +1,53 @@
+issue: #63 (W07)
+runner: ankhanh2594
+date: 2026-12-05 10:05:08 +0700
+host: Linux 6.8.0-138-generic x86_64, nproc=16, mem=13Gi
+gcc: riscv64-unknown-elf-gcc () 10.2.0
+qemu: QEMU emulator version 8.2.0
+guest: -m 128M, -smp = CPUS of each run
+sha_base: 60e168d (bench, R1-R6, R2b-R2d)
+sha_lifetest: 2bcc449 (L1-L3; adds LIFETEST code only, off by default)
+runs:
+bench: scripts/run_alloc_bench.py with MATRIX baseline/percpu x CPUS 2/4/8 -> manifest.json, *.csv, raw_*.log
+R1: make qemu CPUS=2 FILE_TEST=1
+R2: make qemu CPUS=2 BUFTEST=1; buftest normal1; buftest normal2
+R2b/R2c/R2d: make qemu CPUS=2 BUFTEST=1; buftest normal2 (fresh boot)
+R3: make qemu CPUS=2 BUFTEST=1; buftest oom-panic
+R4: make qemu CPUS=2 INODETEST=1; inodetest x3
+R5: make qemu CPUS=2 INODETEST=1 INODETEST_OOM=1
+R6: make qemu CPUS=2; usertests -q
+L1: make qemu CPUS=2 LIFETEST=1; lifetest x2
+L2: make qemu CPUS=1 LIFETEST=1; lifetest
+L3: make qemu CPUS=2
+results:
+L1-lifetest-cpus2.log:KT|end|harness=lifecycle|pass=8|fail=0|summary=ALL_PASS
+L1-lifetest-cpus2.log:KT|end|harness=lifecycle|pass=8|fail=0|summary=ALL_PASS
+L2-lifetest-cpus1.log:KT|end|harness=lifecycle|pass=8|fail=0|summary=ALL_PASS
+R1-file-normal-cpus2.log:file_test: ALL PASSED
+R2b-buf-normal2-fresh-cpus2.log:I04|case=pair-two-harts|result=FAIL
+R2b-buf-normal2-fresh-cpus2.log:I04|suite=normal2|result=FAIL
+R2-buf-normal-cpus2.log:I04|case=pair-two-harts|result=SKIP
+R2-buf-normal-cpus2.log:I04|suite=normal1|result=PASS
+R2-buf-normal-cpus2.log:I04|case=pair-two-harts|result=PASS
+R2-buf-normal-cpus2.log:I04|case=oom-setup|cached=29|target_entries=1|result=FAIL
+R2-buf-normal-cpus2.log:I04|suite=normal2|result=FAIL
+R2c-buf-normal2-fresh-cpus2.log:I04|case=pair-two-harts|result=PASS
+R2c-buf-normal2-fresh-cpus2.log:I04|suite=normal2|result=PASS
+R2d-buf-normal2-fresh-cpus2.log:I04|case=pair-two-harts|result=FAIL
+R2d-buf-normal2-fresh-cpus2.log:I04|suite=normal2|result=FAIL
+R3-buf-panic-cpus2.log:panic: bget: no buffers
+R4-inode-normal-cpus2.log:KT|end|harness=inode|pass=10|fail=0|live_after=1|free_after=32554|summary=ALL_PASS
+R4-inode-normal-cpus2.log:KT|end|harness=inode-user|pass=17|fail=0|live_after=2|summary=ALL_PASS
+R4-inode-normal-cpus2.log:KT|end|harness=inode-user|pass=17|fail=0|live_after=2|summary=ALL_PASS
+R4-inode-normal-cpus2.log:KT|end|harness=inode-user|pass=17|fail=0|live_after=2|summary=ALL_PASS
+R5-inode-panic-cpus2.log:KT|end|harness=inode|pass=10|fail=0|live_after=1|free_after=32554|summary=ALL_PASS
+R5-inode-panic-cpus2.log:panic: iget: out of memory
+R6-usertests-cpus2.log:ALL TESTS PASSED
+rerun_after_review: 2026-12-06 13:38:21 +0000, sha=583e5dc, host=GitHub Codespaces + docker ubuntu:26.04
+tools: QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+tools: riscv64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+L4: make qemu CPUS=2 LIFETEST=1; lifetest x2
+L5: make qemu CPUS=1 LIFETEST=1; lifetest
+L4-lifetest-fix-cpus2.log:KT|end|harness=lifecycle|pass=8|fail=0|summary=ALL_PASS
+L4-lifetest-fix-cpus2.log:KT|end|harness=lifecycle|pass=8|fail=0|summary=ALL_PASS
+L5-lifetest-fix-cpus1.log:KT|end|harness=lifecycle|pass=8|fail=0|summary=ALL_PASS

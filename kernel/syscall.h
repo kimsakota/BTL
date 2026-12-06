@@ -25,3 +25,5 @@
 #define SYS_buftest 23
 
 #define SYS_inodestat 24 // INODETEST only
+
+#define SYS_lifestat 25 // LIFETEST only

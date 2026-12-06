@@ -109,6 +109,9 @@ extern uint64 sys_sync(void);
 #ifdef INODETEST
 extern uint64 sys_inodestat(void);
 #endif
+#ifdef LIFETEST
+extern uint64 sys_lifestat(void);
+#endif
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -141,6 +144,9 @@ static uint64 (*syscalls[])(void) = {
 #endif
 #ifdef INODETEST
   [SYS_inodestat] = sys_inodestat,
+#endif
+#ifdef LIFETEST
+  [SYS_lifestat] = sys_lifestat,
 #endif
   // clang-format on
 };

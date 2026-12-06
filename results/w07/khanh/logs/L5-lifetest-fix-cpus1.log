@@ -1,0 +1,30 @@
+qemu-system-riscv64 -machine virt -bios none -kernel kernel/kernel -m 128M -smp 1 -nographic -global virtio-mmio.force-legacy=false -drive file=fs.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0
+
+xv6 kernel is booting
+
+slab_test: starting verification (64, 128, 256, 1280)...
+slab_test: [1/4] boundary (0,1,40,64,65,128,129,136,256,257,1112,1280,1281) & routing OK
+slab_test: [2/4] LIFO reuse for 4 classes OK
+slab_test: [3/4] multi-slab expansion & pattern isolation (4 classes) OK
+slab_test: [4/4] OOM (c128=62, c1280=6) & retry OK
+slab_test: ALL PASSED (c64=63, c128=31, c256=15, c1280=3)
+free pages after slab test: 32729
+init: starting sh
+$ lifetest
+KT|begin|harness=lifecycle|rev=583e5dc|cpus=1|rounds=5|warmup=1|nf=10|fsz=2048
+KT|round=0|warmup=1|file=1>1|inode=2>2|cached=30>30|held=0|c64=1>1|c256=2>2|c1280=30>30|pages=2/3/2/10|empty=1/3/1/0|free=32521>32521|wl=ok
+KT|round=1|warmup=0|file=1>1|inode=2>2|cached=30>30|held=0|c64=1>1|c256=2>2|c1280=30>30|pages=2/3/2/10|empty=1/3/1/0|free=32521>32521|wl=ok
+KT|round=2|warmup=0|file=1>1|inode=2>2|cached=30>30|held=0|c64=1>1|c256=2>2|c1280=30>30|pages=2/3/2/10|empty=1/3/1/0|free=32521>32521|wl=ok
+KT|round=3|warmup=0|file=1>1|inode=2>2|cached=30>30|held=0|c64=1>1|c256=2>2|c1280=30>30|pages=2/3/2/10|empty=1/3/1/0|free=32521>32521|wl=ok
+KT|round=4|warmup=0|file=1>1|inode=2>2|cached=30>30|held=0|c64=1>1|c256=2>2|c1280=30>30|pages=2/3/2/10|empty=1/3/1/0|free=32521>32521|wl=ok
+KT|round=5|warmup=0|file=1>1|inode=2>2|cached=30>30|held=0|c64=1>1|c256=2>2|c1280=30>30|pages=2/3/2/10|empty=1/3/1/0|free=32521>32521|wl=ok
+KT|case=L01-workload-ok|expected=rounds|want=5|actual=5|result=PASS
+KT|case=L02-file-back|expected=rounds|want=5|actual=5|result=PASS
+KT|case=L03-inode-back|expected=rounds|want=5|actual=5|result=PASS
+KT|case=L04-buf-held-zero|expected=rounds|want=5|actual=5|result=PASS
+KT|case=L05-client-eq-slab|expected=rounds|want=5|actual=5|result=PASS
+KT|case=L06-buf-cache-stable|expected=rounds|want=5|actual=5|result=PASS
+KT|case=L07-slab-pages-stable|expected=rounds|want=5|actual=5|result=PASS
+KT|case=L08-free-pages-stable|expected=rounds|want=5|actual=5|result=PASS
+KT|end|harness=lifecycle|pass=8|fail=0|summary=ALL_PASS
+$ qemu-system-riscv64: terminating on signal 15 from pid 6988 (timeout)
