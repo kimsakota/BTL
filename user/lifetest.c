@@ -91,20 +91,25 @@ workload(int round)
     if (fd >= 0)
       close(fd);
   }
-  int fd = open("lt0", O_RDONLY);
+  int fd = open("lt0", O_RDONLY), kids = 0;
   for (i = 0; i < 2; i++) {
-    if (fork() == 0) {
+    int pid = fork();
+    if (pid < 0) {
+      bad++;
+      continue;
+    }
+    if (pid == 0) {
       int fd2 = dup(fd);
       int ok = fd2 >= 0 && read(fd2, buf, 100) == 100;
       close(fd2);
       close(fd);
       exit(!ok);
     }
+    kids++;
   }
-  for (i = 0; i < 2; i++) {
-    int st;
-    wait(&st);
-    if (st != 0)
+  for (i = 0; i < kids; i++) {
+    int st = -1;
+    if (wait(&st) < 0 || st != 0)
       bad++;
   }
   close(fd);
@@ -130,9 +135,12 @@ main(void)
          LT_REV, LT_CPUS, ROUNDS, NF, FSZ);
   for (r = 0; r <= ROUNDS; r++) {
     snap(b);
-    if (fork() == 0)
+    st = -1;
+    int pid = fork();
+    if (pid == 0)
       exit(workload(r) != 0);
-    wait(&st);
+    if (pid < 0 || wait(&st) != pid)
+      st = -1;
     snap(a);
     printf("KT|round=%d|warmup=%d|file=%lu>%lu|inode=%lu>%lu|cached=%lu>%lu|"
            "held=%lu|c64=%lu>%lu|c256=%lu>%lu|c1280=%lu>%lu|pages=%lu/%lu/"
@@ -168,5 +176,5 @@ main(void)
   report("L08-free-pages-stable", "rounds", ROUNDS, free_same);
   printf("KT|end|harness=lifecycle|pass=%d|fail=%d|summary=%s\n", pass, fail,
          fail ? "HAS_FAIL" : "ALL_PASS");
-  exit(0);
+  exit(fail != 0);
 }
